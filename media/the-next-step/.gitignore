@@ -1,0 +1,5 @@
+node_modules/
+out/*
+!out/the-next-step.mp4
+!out/poster.png
+!out/contact_sheet.png

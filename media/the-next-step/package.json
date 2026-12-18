@@ -1,0 +1,18 @@
+{
+  "name": "the-next-step",
+  "version": "1.0.0",
+  "description": "One step. Then another. — a 25 s portrait (9:16) animated short, rendered procedurally with @napi-rs/canvas",
+  "private": true,
+  "scripts": {
+    "stills": "node src/render.js --stills 3,9.5,16,22.8",
+    "score": "node src/audio.js",
+    "video": "node src/render.js --video out/video_noaudio.mp4",
+    "mux": "node -e \"const{execFileSync}=require('child_process');const f=require('@ffmpeg-installer/ffmpeg').path;execFileSync(f,['-y','-i','out/video_noaudio.mp4','-i','out/score.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','out/the-next-step.mp4'],{stdio:'inherit'})\"",
+    "build": "npm run score && npm run video && npm run mux"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
